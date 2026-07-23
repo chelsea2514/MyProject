@@ -1,93 +1,72 @@
-import { ScallopDivider } from "./ScallopDivider";
-import { Doodles } from "./Doodles";
+import ScallopBorder from "./ScallopBorder";
+import FloatingDoodles from "./FloatingDoodles";
 
 export default function Hero() {
   return (
-    <section className="relative" aria-labelledby="hero-heading">
-      <ScallopDivider fill="#8DAA83" className="relative z-10 -mb-px" />
+    <section className="relative overflow-hidden" aria-labelledby="hero-title">
+      <ScallopBorder fill="#F6D6D6" />
 
-      <div className="relative overflow-hidden bg-sage">
-        <Doodles />
+      <div className="relative bg-gradient-to-b from-blush/70 via-blush/40 to-cream py-14 sm:py-20 md:py-24">
+        <FloatingDoodles />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:gap-12 md:px-8 md:py-20">
-          <div className="relative z-10 text-center md:text-left">
-            <p className="mb-3 inline-block rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-sm">
-              🌿 Indoor gardening made cozy
-            </p>
-            <h1
-              id="hero-heading"
-              className="font-display text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl"
-            >
-              Grow Your Own{" "}
-              <span className="relative inline-block">
-                Cozy Oasis
-                <svg
-                  className="absolute -bottom-1 left-0 w-full"
-                  viewBox="0 0 200 12"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div className="text-center lg:text-left order-2 lg:order-1">
+              <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/80 text-sage-dark text-sm font-semibold mb-5">
+                <span aria-hidden="true">🌱</span>
+                실내 가드닝의 시작
+              </p>
+              <h1
+                id="hero-title"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-ink leading-tight"
+              >
+                나만의 작은
+                <br />
+                <span className="text-sage">정원</span> 만들기
+              </h1>
+              <p className="mt-5 text-base sm:text-lg text-ink-muted max-w-md mx-auto lg:mx-0 leading-relaxed">
+                따뜻한 공간에 어울리는 식물과 케어 키트로, 매일 조금씩 자라나는
+                행복을 경험해 보세요.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                <a
+                  href="#shop"
+                  className="btn-lift inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-sage text-white font-bold text-sm sm:text-base hover:bg-sage-dark shadow-md shadow-sage/25"
                 >
-                  <path
-                    d="M0 8 Q50 0 100 8 T200 8"
-                    fill="none"
-                    stroke="#F6D6D6"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-            </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/85 md:text-lg">
-              Curated houseplants, handmade ceramic pots, and starter kits to turn
-              every corner of your home into a lush, calming retreat.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <a
-                href="#shop"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-sage-dark shadow-lg shadow-black/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-black/15"
-              >
-                Explore Catalog
-                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </a>
-              <a
-                href="#care"
-                className="inline-flex items-center rounded-full border-2 border-white/40 px-6 py-3 text-sm font-medium text-white transition-all hover:border-white hover:bg-white/10"
-              >
-                Plant Care Guide
-              </a>
+                  상품 보러가기
+                </a>
+                <a
+                  href="#care"
+                  className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-cream border-2 border-blush text-ink-muted font-bold text-sm sm:text-base hover:border-sage/40 hover:text-sage-dark transition-colors"
+                >
+                  케어 가이드
+                </a>
+              </div>
             </div>
-          </div>
 
-          <div className="relative z-10 flex justify-center">
-            <div className="relative w-full max-w-sm">
-              <div className="overflow-hidden rounded-t-[10rem] border-4 border-white/30 bg-blush/30 shadow-2xl shadow-black/15">
-                <img
-                  src="https://images.unsplash.com/photo-1463320726281-696a485928c0?auto=format&fit=crop&w=600&q=80"
-                  alt="Cozy indoor plant corner with ceramic pots and trailing greenery"
-                  className="aspect-[3/4] w-full object-cover"
-                  width={600}
-                  height={800}
-                />
-              </div>
-              <div className="absolute -bottom-4 -left-4 rounded-2xl bg-white px-4 py-3 shadow-lg">
-                <p className="font-display text-sm font-semibold text-sage-dark">120+ Happy Plants</p>
-                <p className="text-xs text-[#8a9684]">Shipped with love</p>
-              </div>
-              <div className="absolute -right-3 top-8 rounded-full bg-terracotta px-3 py-1.5 text-xs font-semibold text-white shadow-md">
-                New arrivals ✨
+            <div className="order-1 lg:order-2 flex justify-center">
+              <div className="relative w-full max-w-sm sm:max-w-md">
+                <div className="absolute -top-3 -right-3 w-full h-full rounded-[999px_999px_1.25rem_1.25rem] bg-butter/60 -z-10 rotate-2" />
+                <div className="arch-frame shadow-xl shadow-sage/10 border-4 border-cream">
+                  <img
+                    src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80"
+                    alt="선반 위 화분 식물이 있는 아늑한 실내 공간"
+                    className="w-full aspect-[4/5] object-cover"
+                    width={800}
+                    height={1000}
+                  />
+                </div>
+                <div className="absolute -bottom-4 -left-4 bg-cream rounded-2xl px-4 py-3 shadow-lg border border-blush/60">
+                  <p className="font-display text-terracotta text-lg font-semibold">New</p>
+                  <p className="text-xs text-ink-muted font-medium">봄맞이 미니 화분</p>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <ScallopDivider flip fill="#FBF9F5" className="relative z-10 -mt-px" />
+      <ScallopBorder fill="#FBF9F5" flip />
     </section>
   );
 }

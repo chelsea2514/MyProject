@@ -1,6 +1,6 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import FeaturedProducts from "./components/FeaturedProducts";
+import Products from "./components/Products";
 import Newsletter from "./components/Newsletter";
 import Footer from "./components/Footer";
 
@@ -10,7 +10,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <FeaturedProducts />
+        <Products />
         <Newsletter />
       </main>
       <Footer />

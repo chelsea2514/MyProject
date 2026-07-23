@@ -7,36 +7,38 @@ const navLinks = [
   { label: "FAQ", href: "#faq" },
 ];
 
+function SproutIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">
+      <path
+        fill="#8DAA83"
+        d="M12 3C8 8 4 9 4 14c0 3 2.5 5 5 5h6c2.5 0 5-2 5-5 0-5-4-6-8-11z"
+      />
+      <path
+        fill="#6F8F66"
+        d="M12 19v2"
+        stroke="#6F8F66"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 function SearchIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
       <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+      <path d="M20 20l-3-3" strokeLinecap="round" />
     </svg>
   );
 }
 
 function BagIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-5 w-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
       <path d="M6 8h12l-1 12H7L6 8z" strokeLinejoin="round" />
       <path d="M9 8V6a3 3 0 016 0v2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function SproutLogo() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-8 w-8 text-sage" aria-hidden="true">
-      <ellipse cx="16" cy="28" rx="6" ry="2" fill="currentColor" opacity="0.3" />
-      <path
-        d="M16 26V14M16 14C16 14 10 12 8 6C14 8 16 14 16 14M16 14C16 14 22 12 24 6C18 8 16 14 16 14"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <circle cx="16" cy="10" r="2" fill="#F6D6D6" />
     </svg>
   );
 }
@@ -45,70 +47,81 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sage/10 bg-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
-        <a href="#" className="group flex items-center gap-2.5">
-          <SproutLogo />
-          <span className="font-display text-xl font-semibold tracking-tight text-[#3d4a38] transition-colors group-hover:text-sage md:text-2xl">
-            Sprout <span className="text-terracotta">&</span> Cozy
-          </span>
-        </a>
-
-        <nav
-          className={`absolute left-0 right-0 top-full border-b border-sage/10 bg-cream px-5 py-4 shadow-lg transition-all md:static md:block md:border-0 md:bg-transparent md:p-0 md:shadow-none ${
-            menuOpen ? "block" : "hidden"
-          }`}
-          aria-label="Main navigation"
-        >
-          <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-8">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="block rounded-full px-3 py-2 text-sm font-medium text-[#5a6654] transition-colors hover:bg-blush/50 hover:text-sage-dark"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="rounded-full p-2.5 text-[#5a6654] transition-all hover:bg-blush/60 hover:text-sage-dark hover:shadow-sm"
-            aria-label="Search"
-          >
-            <SearchIcon />
-          </button>
-          <button
-            type="button"
-            className="relative rounded-full p-2.5 text-[#5a6654] transition-all hover:bg-blush/60 hover:text-sage-dark hover:shadow-sm"
-            aria-label="Shopping bag"
-          >
-            <BagIcon />
-            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-terracotta text-[10px] font-semibold text-white">
-              2
+    <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-blush/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 md:h-18">
+          <a href="#" className="flex items-center gap-2 group">
+            <span className="flex items-center justify-center w-9 h-9 rounded-full bg-blush/80 group-hover:scale-105 transition-transform">
+              <SproutIcon />
             </span>
-          </button>
-          <button
-            type="button"
-            className="ml-1 rounded-full p-2.5 text-[#5a6654] md:hidden"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" stroke="currentColor" strokeWidth="2" fill="none">
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
+            <span className="font-display text-xl sm:text-2xl font-semibold text-ink tracking-tight">
+              Sprout <span className="text-sage">&</span> Cozy
+            </span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-8" aria-label="주요 메뉴">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm font-semibold text-ink-muted hover:text-sage-dark transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              className="p-2.5 rounded-full text-ink-muted hover:bg-blush/60 hover:text-ink transition-colors"
+              aria-label="검색"
+            >
+              <SearchIcon />
+            </button>
+            <button
+              type="button"
+              className="p-2.5 rounded-full text-ink-muted hover:bg-blush/60 hover:text-ink transition-colors relative"
+              aria-label="장바구니"
+            >
+              <BagIcon />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-terracotta" />
+            </button>
+            <button
+              type="button"
+              className="md:hidden p-2.5 rounded-full text-ink-muted hover:bg-blush/60"
+              aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              <svg viewBox="0 0 24 24" className="w-5 h-5" stroke="currentColor" strokeWidth="2" fill="none">
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {menuOpen && (
+          <nav className="md:hidden pb-4 border-t border-blush/40 pt-3" aria-label="모바일 메뉴">
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="block px-2 py-2.5 rounded-lg text-sm font-semibold text-ink-muted hover:bg-blush/50 hover:text-sage-dark"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </header>
   );
